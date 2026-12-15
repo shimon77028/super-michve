@@ -677,6 +677,7 @@ const FAM={
  rivkush:{name:'רִבְקוּשׁ',f:1,age:10,power:'חֲכָמָה גְּדוֹלָה: נוֹתֶנֶת רֶמֶז אֶחָד בְּכָל חִידוֹן.',look:{s:.78,hf:1.14,shirt:'#e2475e',skirt:'#7a2e3d',pants:'#7a2e3d',skin:'#f3cba6',hair:'#6b3e26',style:'pony'}},
  dvora:{name:'דְּבוֹרָה',f:1,age:7,power:'מְחַלֶּקֶת נֵרוֹת שַׁבָּת: יוֹתֵר נָשִׁים מַסְכִּימוֹת!',look:{s:.68,hf:1.2,shirt:'#ffb627',skirt:'#e07a00',pants:'#e07a00',skin:'#f6d0ad',hair:'#a0522d',style:'braids'}},
  benny:{name:'בֶּנִי',age:5,power:'חִבּוּק קָטָן וְחָזָק: עוֹד 2 מַטְבְּעוֹת עַל כָּל מִצְוָה!',look:{s:.6,hf:1.28,shirt:'#3fa34d',pants:'#1f4a26',skin:'#f6d0ad',hair:'#3a2618',kippah:'#3fa34d'}},
+ moti:{name:'מוֹטִי',age:9,power:'קוֹפֵץ גָּבוֹהַּ וְרָץ מַהֵר!',look:{s:.74,hf:1.16,shirt:'#1f8a70',pants:'#1f2a44',skin:'#f1c7a2',hair:'#3a2618',kippah:'#1f8a70'}},
  levi:{name:'לֵוִי',age:8,power:'רָץ מַהֵר כְּמוֹ הָרוּחַ!',look:{s:.72,hf:1.16,shirt:'#ffb347',pants:'#2b2b2b',skin:'#f1c7a2',hair:'#2a1d14',kippah:'#1f3a5f'}},
  chanale:{name:'חַנָּלֶה',f:1,age:9,power:'מַגְנֵט חָזָק לָאוֹר!',look:{s:.74,hf:1.15,shirt:'#4fb3a9',skirt:'#2e6f69',pants:'#2e6f69',skin:'#f3cfac',hair:'#3a2618',style:'pony'}},
  zalmy:{name:'זַלְמִי',age:6,power:'לֵב נוֹסָף!',look:{s:.62,hf:1.26,shirt:'#e85d75',pants:'#1f2a44',skin:'#f6d0ad',hair:'#c98a4a',kippah:'#e85d75'}},
@@ -3717,13 +3718,13 @@ const HW=[
   tips:['"מְעַט אוֹר דּוֹחֶה הַרְבֵּה מִן הַחֹשֶׁךְ" 🕯️','מִצְוָה אַחַת יְכוֹלָה לְהַכְרִיעַ אֶת כָּל הָעוֹלָם לְטוֹבָה! ⚖️','מְחַכִּים לַגְּאֻלָּה בְּכָל יוֹם – וּמוֹסִיפִים אוֹר! ✨'],
   gift:'',
   boss:{n:'חֹשֶׁךְ הַגָּלוּת',col:'#6a6a8a',hp:12,spd:120,jump:1,rate:1.15,pr:'mix',face:'pout'}}];
-const HPOW={levi:'💨 רָץ מַהֵר',chanale:'🧲 מַגְנֵט חָזָק',zalmy:'❤️ לֵב נוֹסָף',mendy:'🔆 עוֹד 5 אוֹר בְּכָל שָׁלָב',rebbetzin:'❤️ לֵב נוֹסָף',rabbi:'✨ קֶרֶן אוֹר עֲנָקִית',shimon:'⬆ קוֹפֵץ הֲכִי גָּבוֹהַּ',me:'⬆⬆ קְפִיצָה כְּפוּלָה גְּבוֹהָה',benny:'⬆⬆ קְפִיצָה כְּפוּלָה גְּבוֹהָה',noa:'🧲 מַגְנֵט חָזָק',dvora:'❤️ לֵב נוֹסָף',rivkush:'⬆⬆ קְפִיצָה כְּפוּלָה גְּבוֹהָה',dobi:'💨 רָץ הֲכִי מַהֵר',yechiel:'✨ קֶרֶן אוֹר עֲנָקִית'};
+const HPOW={moti:'💪 קְפִיצָה כְּפוּלָה גְּבוֹהָה + רָץ מַהֵר',levi:'💨 רָץ מַהֵר',chanale:'🧲 מַגְנֵט חָזָק',zalmy:'❤️ לֵב נוֹסָף',mendy:'🔆 עוֹד 5 אוֹר בְּכָל שָׁלָב',rebbetzin:'❤️ לֵב נוֹסָף',rabbi:'✨ קֶרֶן אוֹר עֲנָקִית',shimon:'⬆ קוֹפֵץ הֲכִי גָּבוֹהַּ',me:'⬆⬆ קְפִיצָה כְּפוּלָה גְּבוֹהָה',benny:'⬆⬆ קְפִיצָה כְּפוּלָה גְּבוֹהָה',noa:'🧲 מַגְנֵט חָזָק',dvora:'❤️ לֵב נוֹסָף',rivkush:'⬆⬆ קְפִיצָה כְּפוּלָה גְּבוֹהָה',dobi:'💨 רָץ הֲכִי מַהֵר',yechiel:'✨ קֶרֶן אוֹר עֲנָקִית'};
 const TEMPT=[['"אַל תָּקוּם, תִּשָּׁאֵר עוֹד קְצָת בַּמִּטָּה..."','קָמִים בִּזְרִיזוּת וְאוֹמְרִים מוֹדֶה אֲנִי!','נִשְׁאָרִים בַּמִּטָּה'],['"קַח אֶת הַצַּעֲצוּעַ שֶׁל אָחִיךָ – הוּא לֹא יִרְאֶה..."','שׁוֹאֲלִים רְשׁוּת','לוֹקְחִים בְּלִי לִשְׁאֹל'],['"תִּכְעַס! הוּא הָרַס לְךָ אֶת הַמִּגְדָּל!"','נוֹשְׁמִים עָמֹק וּמְדַבְּרִים יָפֶה','צוֹעֲקִים וְהוֹרְסִים לוֹ בַּחֲזָרָה'],['"אַל תְּבָרֵךְ – אַף אֶחָד לֹא שׁוֹמֵעַ..."','מְבָרְכִים – ה׳ תָּמִיד שׁוֹמֵעַ','אוֹכְלִים בְּלִי בְּרָכָה'],['"תַּגִּיד שֶׁזֶּה לֹא אַתָּה שֶׁשָּׁבַר..."','אוֹמְרִים אֶת הָאֱמֶת','מַאֲשִׁימִים מִישֶׁהוּ אַחֵר'],['"לָמָּה לָתֵת צְדָקָה? תִּשְׁמֹר הַכֹּל לְעַצְמְךָ!"','נוֹתְנִים צְדָקָה בְּשִׂמְחָה','שׁוֹמְרִים הַכֹּל לְעַצְמֵנוּ'],['"לְחָבֵר שֶׁלְּךָ יֵשׁ אוֹפַנַּיִם חֲדָשִׁים – תִּתְקַנֵּא!"','שְׂמֵחִים בִּשְׁבִילוֹ וְאוֹמְרִים "תִּתְחַדֵּשׁ!"','מִתְקַנְּאִים וְכוֹעֲסִים'],['"אַתָּה הֲכִי טוֹב מִכֻּלָּם, אַל תַּקְשִׁיב לְאַף אֶחָד!"','מַקְשִׁיבִים לְהוֹרִים וּלְמוֹרִים','לֹא מַקְשִׁיבִים לְאַף אֶחָד']];
 const HSHOP=[{id:'hp1',ic:'❤️',n:'לֵב נוֹסָף',c:30,own:u=>u.hp>=1,ok:u=>true,buy:u=>u.hp=1},{id:'hp2',ic:'❤️❤️',n:'עוֹד לֵב',c:60,own:u=>u.hp>=2,ok:u=>u.hp>=1,buy:u=>u.hp=2},{id:'light',ic:'🌟',n:'אוֹר חָזָק',c:50,own:u=>!!u.light,ok:u=>true,buy:u=>u.light=1}];
 function HS(){let s=S.hero;if(!s||s.v!==3){s=S.hero={v:3,k:(s&&s.k)||'shimon',lvl:0,st:{},lp:0,up:{hp:0,light:0},seen:{},bx:1};}s.up=s.up||{hp:0,light:0};s.seen=s.seen||{};s.st=s.st||{};
  if(!s.bx){s.bx=1;['st','sd','gold','gm'].forEach(f=>{const o=s[f];if(!o)return;for(let w=0;w<6;w++){const a=30+w;if(o[a]!==undefined){o[100+w]=o[a];delete o[a];}}});if(s.ck&&s.ck.i>=30&&s.ck.i<36)s.ck.i+=70;if(s.lvl>30)s.lvl=30;}return s;}
 const HLAST=HW.length*5-1;function hGifts(){return Math.floor(HS().lvl/5);}
-function hHeroes(){const g=hGifts();return['shimon',...(FAM.me?['me']:[]),...HW.slice(0,g).map(w=>w.kid)].filter(k=>FAM[k]);}
+function hHeroes(){const g=hGifts();return['shimon','moti',...(FAM.me?['me']:[]),...HW.slice(0,g).map(w=>w.kid)].filter(k=>FAM[k]);}
 function hMode(){const d=hDif();return{kid:d==='e',big:d==='c',champ:d==='c'};}
 function hDef(i){if(i>=100){const w=i-100;return{w,j:5,W:HW[w],boss:false,bonus:true,name:'💎 בּוֹנוּס: '+HW[w].n};}const w=Math.floor(i/5),j=i%5;return{w,j,W:HW[w],boss:j===4,name:HW[w].lv[j]};}
 function hVerse(upTo){return `<div class="verse rfont">${HW.map((w,i)=>`${i===6||i===9?'<br>':''}<span class="${i<upTo?'got':''}">${w.word}</span>`).join(' ')}</div>`;}
@@ -3764,10 +3765,10 @@ function hInput(h,ix){if(!h.two)return{L:MK.p1l||MK.p2l,R:MK.p1r||MK.p2r,Jh:MK.p
  return ix===0?{L:MK.p1l,R:MK.p1r,Jh:MK.p1a||MK.p1u,J:mkEdge('p1a')||mkEdge('p1u'),S:mkEdge('p1b')}:{L:MK.p2l,R:MK.p2r,Jh:MK.p2u,J:mkEdge('p2u'),S:mkEdge('p2a')||mkEdge('p2b')};}
 function hStep(h,p,inp,dt){const M=h.M;p.inv=Math.max(0,p.inv-dt);p.sq=Math.max(0,(p.sq||0)-dt);p.cool=Math.max(0,p.cool-dt);
  if(p.onPl){p.x+=p.onPl.dx;p.y=p.onPl.y;}
- const ice=p.onG&&hTile(M,p.x,p.y+2)==='I';const spd=((p.k==='dobi'||p.k==='levi')?300:240)+(h.g>=5?40:0)+((h.pw&&h.pw.spd>0)?90:0);const tv=(inp.R?spd:0)-(inp.L?spd:0);
+ const ice=p.onG&&hTile(M,p.x,p.y+2)==='I';const spd=((p.k==='dobi'||p.k==='levi'||p.k==='moti')?300:240)+(h.g>=5?40:0)+((h.pw&&h.pw.spd>0)?90:0);const tv=(inp.R?spd:0)-(inp.L?spd:0);
  p.vx+=(tv-p.vx)*Math.min(1,dt*(ice?2.4:p.onG?22:14));if(!tv&&Math.abs(p.vx)<5)p.vx=0;if(tv)p.face=Math.sign(tv);if(Math.abs(p.vx)>5)p.phase+=dt*12;if(p.onG&&Math.abs(p.vx)>250&&Math.random()<dt*25)hPart(h,p.x-p.face*10,p.y-6,1,'#fff6c8',30,2.5);
  p.coy=p.onG?.1:Math.max(0,p.coy-dt);p.buf=inp.J?.14:Math.max(0,p.buf-dt);
- const dbl=true;const dj=(h.g>=1||['rivkush','benny','me'].includes(p.k))?-800:-700;
+ const dbl=true;const dj=(h.g>=1||['rivkush','benny','me','moti'].includes(p.k))?-800:-700;
  if(p.buf>0&&(p.onG||p.coy>0)){p.vy=(p.k==='shimon'?-830:-740)*(h.md.kid?1.05:1);p.onG=false;p.coy=0;p.buf=0;p.jumps=1;p.onPl=null;beep(520,.06,'triangle',.04);}
  else if(inp.J&&!p.onG&&dbl&&p.jumps<2){p.vy=dj;p.jumps=2;hPart(h,p.x,p.y,6,'#fff6c8',80,2.5);p.buf=0;beep(700,.06,'triangle',.04);}
  if(h.varJ&&!inp.Jh&&!p.spring&&p.vy<-360)p.vy=-360;
@@ -4233,7 +4234,7 @@ function heroMenu(){confirmLeave();cab.classList.add('isMP');R.scene='show';R.st
   <button class="hmb" data-act="more"><span>☰</span><b>עוֹד</b></button>
  </div>
  <div class="btns row"><button class="alt" data-act="back">חֲזָרָה</button></div></div>`);}
-function heroPick(slot){const sv=HS();const have=slot?hP2List():hHeroes();const all=slot?have:['shimon',...(FAM.me?['me']:[]),...HW.map(w=>w.kid)].filter(k=>FAM[k]);const cur=slot?sv.k2:sv.k;
+function heroPick(slot){const sv=HS();const have=slot?hP2List():hHeroes();const all=slot?have:['shimon','moti',...(FAM.me?['me']:[]),...HW.map(w=>w.kid)].filter(k=>FAM[k]);const cur=slot?sv.k2:sv.k;
  bind({p:k=>{if(!have.includes(k))return;if(slot)sv.k2=k;else sv.k=k;save();sfx.click();heroMenu();},back:heroMenu});
  show(`<h2 class="hello">${slot?'👥 שַׂחְקָן 2 – מִי?':'🦸 מִי הַגִּבּוֹר?'}</h2><div class="ggrid">${all.map(k=>{const on=have.includes(k);const w=HW.findIndex(x=>x.kid===k);return `<button class="gtile ${cur===k?'sel':''}" data-act="p" data-v="${k}" ${on?'':'disabled'}><span style="font-size:${on?0:40}px">${on?pimg(k):'🫧'}</span><b>${FAM[k].name}</b><small>${on?(HPOW[k]||''):'🔒 עוֹלָם '+(w+1)}</small></button>`;}).join('')}</div>
  <div class="btns row"><button class="alt" data-act="back">חֲזָרָה</button></div>`);}
