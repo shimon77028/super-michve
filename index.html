@@ -3759,7 +3759,7 @@ function hMusic(h,dt){if(HS().music===false)return;const S_=HMUS[h.D.w];const tp
 function hP2List(){const l=hHeroes();if(!l.includes('racheli')&&FAM.racheli)l.push('racheli');return l;}
 function hNewP(k,x,y){return{k,x,y,vx:0,vy:0,w:26,h:58,onG:false,face:1,jumps:0,inv:0,phase:0,coy:0,buf:0,onPl:null,cool:0};}
 function hAutoSave(h){try{if(!h||h.over||!h.M)return;const cp=h.cp;if(h.safe)h.cp=h.safe;hSaveCk(h);h.cp=cp;const sv=HS();if(sv.ck)sv.ck.auto=Date.now();save();}catch(e){}}
-function hSaveCk(h){const sv=HS();sv.ck={i:h.i,ammo:h.ammo,x:h.cp.x,y:h.cp.y,scrolls:h.scrolls,gem:h.gem,lp:h.lp,mis:h.mis,carry:h.carry,lightR:h.lightR,gates:h.M.gates.filter(g=>g.open).map(g=>g.x),
+function hSaveCk(h){const sv=HS();sv.ck={i:h.i,kd:h.md.kid?1:0,ammo:h.ammo,x:h.cp.x,y:h.cp.y,scrolls:h.scrolls,gem:h.gem,lp:h.lp,mis:h.mis,carry:h.carry,lightR:h.lightR,gates:h.M.gates.filter(g=>g.open).map(g=>g.x),
   got:h.M.items.map((it,ix)=>(it.got||it.done)&&it.type!=='heart'&&it.type!=='mitz'?ix:-1).filter(x=>x>=0)};save();}
 function hInput(h,ix){if(!h.two)return{L:MK.p1l||MK.p2l,R:MK.p1r||MK.p2r,Jh:MK.p1a||MK.p1u||MK.p2u,J:mkEdge('p1a')||mkEdge('p1u')||mkEdge('p2u'),S:mkEdge('p1b')||mkEdge('p2a')||mkEdge('p2b')};
  return ix===0?{L:MK.p1l,R:MK.p1r,Jh:MK.p1a||MK.p1u,J:mkEdge('p1a')||mkEdge('p1u'),S:mkEdge('p1b')}:{L:MK.p2l,R:MK.p2r,Jh:MK.p2u,J:mkEdge('p2u'),S:mkEdge('p2a')||mkEdge('p2b')};}
@@ -4255,7 +4255,7 @@ function heroLevels(w){const sv=HS();w=Math.max(0,Math.min(HW.length-1,w|0));con
 function heroBuild(i){const D=hDef(i),W=D.W;const r=mulberry(1000+i*77);const pick=a=>a[Math.floor(r()*a.length)];let list;
  if(D.bonus)list=['coins1',W.mech[0],'coins2','coins1',W.mech[1]||W.mech[0],'coins2','coins1'];
  else if(D.boss)list=[W.mech[0],'flat','flag'];
- else{const n=5+D.j+(D.w>=3?1:0)+(D.w>=6?2:0)+(D.w>=9?3:0);const com=D.j===0?['flat','plat','gap','stairs','boxes']:D.w>=6?['plat','gap','stairs','pit2','thorns','fall1','roofs','hop']:['flat','plat','gap','stairs','boxes','pit2','thorns'];
+ else{const kidM=hMode().kid&&D.w>=6;const n=5+D.j+(D.w>=3?1:0)+(D.w>=6?2:0)+(D.w>=9?3:0)-(kidM?(D.w>=9?4:2):0);const com=D.j===0?['flat','plat','gap','stairs','boxes']:kidM?['flat','plat','gap','stairs','boxes','hop']:D.w>=6?['plat','gap','stairs','pit2','thorns','fall1','roofs','hop']:['flat','plat','gap','stairs','boxes','pit2','thorns'];
   list=[D.j===0?W.mech[0]:pick(W.mech)];
   while(list.length<n){let c=list.length%2===0?pick(W.mech):pick(com);if(c===list[list.length-1])c=c==='flat'?'plat':'flat';list.push(c);}
   list.splice(Math.floor(n/2),0,'flag');list.splice(2+Math.floor(r()*(list.length-2)),0,'secret');
@@ -4283,7 +4283,7 @@ function heroBuild(i){const D=hDef(i),W=D.W;const r=mulberry(1000+i*77);const pi
   else if(c==='E'){ei++;if(!(md.kid&&ei%3===0))mkE(W.en[ei%W.en.length],x,y);}
   else if(c==='Q'){if(W.fly)mkE('liar',x,y);}
   else if(c==='b'){const B=Object.assign({},W.boss,{mini:1,n:'שׁוֹמֵר הַדֶּלֶת',hp:3,spd:W.boss.spd*.8,rate:W.boss.rate*1.25,jump:0});ents.push({type:'boss',B,x:x*HT-20,y:11*HT-70,w:70,h:70,vy:0,dir:-1,alive:true,hp:md.kid?2:md.champ?4:3,inv:0,shot:2,ph:0});}
-  else if(c==='B'){const B=W.boss;ents.push({type:'boss',B,x:x*HT-30,y:11*HT-100,w:100,h:100,vy:0,dir:-1,alive:true,hp:Math.max(2,B.hp-(md.kid?1:0)+(md.champ?1:0)),inv:0,shot:1.5,ph:0});}
+  else if(c==='B'){const B=W.boss;ents.push({type:'boss',B,x:x*HT-30,y:11*HT-100,w:100,h:100,vy:0,dir:-1,alive:true,hp:Math.max(2,B.hp-(md.kid?Math.max(1,Math.round(B.hp*.3)):0)+(md.champ?1:0)),inv:0,shot:1.5,ph:0});}
   else if(c==='m')plats.push({ax:'h',x:x*HT,y:y*HT,x0:x*HT,y0:y*HT,w:120,rng:240,ph:0,dx:0,dy:0});
   else if(c==='v')plats.push({ax:'v',x:x*HT,y:y*HT,x0:x*HT,y0:y*HT,w:120,rng:218,ph:0,dx:0,dy:0});
   else if(c==='W'){clr=false;if(!gates.some(g=>g.x===x))gates.push({x,open:false});}
@@ -4304,7 +4304,7 @@ function hPad(){cab.classList.add('isHero');const el=$('mpad');el.innerHTML='';i
  pad.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const k=keyAt(e.clientX,e.clientY);const old=ptr.get(e.pointerId);
   if(k!==old&&(k==='p1l'||k==='p1r')&&(old==='p1l'||old==='p1r'||old===null)){ptr.set(e.pointerId,k);sync();}});
  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>pad.addEventListener(ev,e=>{if(ptr.delete(e.pointerId))sync();}));}
-function heroStart(i,mode){const sv=HS();i=i|0;i=i>=100?Math.min(100+HW.length-1,i):Math.max(0,Math.min(HLAST,i));const D=hDef(i);
+function heroStart(i,mode){const sv=HS();i=i|0;i=i>=100?Math.min(100+HW.length-1,i):Math.max(0,Math.min(HLAST,i));if(sv.ck&&sv.ck.i===i&&(sv.ck.kd|0)!==(hMode().kid?1:0))delete sv.ck;const D=hDef(i);
  if(!sv.seen.intro){sv.seen.intro=1;save();confirmLeave();R.scene='show';return hStory(HINTRO,()=>heroStart(i,mode));}
  if(!sv.seen.how){return heroHow(()=>heroStart(i,mode));}
  if(D.j===0&&!sv.seen['w'+D.w]){sv.seen['w'+D.w]=1;save();confirmLeave();R.scene='show';return hStory(hWorldIntro(D.w),()=>heroStart(i,mode));}
